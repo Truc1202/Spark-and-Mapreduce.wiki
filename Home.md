@@ -120,7 +120,9 @@ Hoạt động của MapReduce có thể được tóm tắt như sau:
 # KẾT LUẬN
 
 Spark có hiệu suất tuyệt vời và hiệu quả cao về chi phí, nhờ xử lý dữ liệu trong bộ nhớ. Nó tương thích với tất cả các nguồn dữ liệu và định dạng tệp của Hadoop, đồng thời có đường cong học tập nhanh hơn, với các API thân thiện có sẵn cho nhiều ngôn ngữ lập trình. Spark thậm chí còn bao gồm khả năng xử lý đồ thị và học máy.
+
 Hadoop MapReduce là một nền tảng hoàn thiện hơn và nó được xây dựng nhằm mục đích xử lý hàng loạt. MapReduce có thể tiết kiệm chi phí hơn Spark vì dữ liệu cực lớn không vừa với bộ nhớ và việc tìm nhân viên có kinh nghiệm trong MapReduce có thể dễ dàng hơn. Hơn nữa, hệ sinh thái MapReduce hiện lớn hơn nhờ có nhiều dự án, công cụ và dịch vụ đám mây hỗ trợ.
+
 Apache Spark là công cụ khá hữu dụng với việc xử dữ liệu lớn, nhưng vẫn có những trường hợp để sử dụng Hadoop MapReduce. Cho dù là Apache Spark hay Hadoop Mapreduce, hai công cụ này đều không thể thiếu trong ngành xử lý dữ liệu lớn hiện nay.
 
 
