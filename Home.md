@@ -4,12 +4,14 @@
 
 ### 1.1 Giới thiệu chung
 
- Apache Spark là một framework mã nguồn mở phân tích thống nhất để xử lỹ dữ liệu với quy mô lớn. Spark khởi nguồn vào năm 2009 bởi AMPLab tại đại học California. Sau này, Spark đã được trao cho Apache Software Foundation vào năm 2013 và được phát triển cho đến nay.
+<p align="justify">Apache Spark là một framework mã nguồn mở phân tích thống nhất để xử lỹ dữ liệu với quy mô lớn. Spark khởi nguồn vào năm 2009 bởi AMPLab tại đại học California. Sau này, Spark đã được trao cho Apache Software Foundation vào năm 2013 và được phát triển cho đến nay.</p>
 
- Apache Spark cho phép xây dựng các mô hình dự đoán nhanh chóng với việc tính toán được thực hiện trên một nhóm các máy tính, nó có thể tính toán cùng lúc trên toàn bộ tập dữ liệu mà không cần phải trích xuất mẫu tính toán thử nghiệm. Tốc độ xử lý của Spark có được do việc tính toán được thực hiện cùng lúc trên nhiều máy khác nhau. Đồng thời việc tính toán được thực hiện ở bộ nhớ trong (in-memories) hay thực hiện hoàn toàn trên RAM.
+<p align="justify">Apache Spark cho phép xây dựng các mô hình dự đoán nhanh chóng với việc tính toán được thực hiện trên một nhóm các máy tính, nó có thể tính toán cùng lúc trên toàn bộ tập dữ liệu mà không cần phải trích xuất mẫu tính toán thử nghiệm. Tốc độ xử lý của Spark có được do việc tính toán được thực hiện cùng lúc trên nhiều máy khác nhau. Đồng thời việc tính toán được thực hiện ở bộ nhớ trong (in-memories) hay thực hiện hoàn toàn trên RAM.</p>
 
  ### 1.2 Thành phần của Apache Spark
-![](https://viblo.asia/uploads/c3ff2905-9c18-40cf-9319-c4ebcd2acdb2.jpg)
+
+<p align="center"><img src="https://viblo.asia/uploads/c3ff2905-9c18-40cf-9319-c4ebcd2acdb2.jpg"/></p>
+<p align="center"> <em>Thành phần của Apache Spark</em></p>
 
 Thành phần trung của Spark là Spark Core: cung cấp những chức năng cơ bản nhất của Spark như lập lịch cho các tác vụ, quản lý bộ nhớ, fault recovery, tương tác với các hệ thống lưu trữ…Đặc biệt, Spark Core cung cấp API để định nghĩa RDD (Resilient Distributed DataSet) là tập hợp của các item được phân tán trên các node của cluster và có thể được xử lý song song.
 
