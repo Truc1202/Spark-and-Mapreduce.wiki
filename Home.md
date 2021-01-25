@@ -124,6 +124,13 @@ Hàm Reduce : Tiếp nhận các (keyI, valueI) và trộn các cặp (keyI, val
 
 &nbsp;&nbsp;&nbsp;&nbsp; Apache Spark là công cụ khá hữu dụng với việc xử dữ liệu lớn, nhưng vẫn có những trường hợp để sử dụng Hadoop MapReduce. Cho dù là Apache Spark hay Hadoop Mapreduce, hai công cụ này đều không thể thiếu trong ngành xử lý dữ liệu lớn hiện nay.</div>
 
+## TÀI LIỆU THAM KHẢO
+
+1. https://helpex.vn/article/hadoop-so-voi-spark-so-sanh-truc-tiep-5c6b1c03ae03f628d053bf1a
+2. https://spark.apache.org
+3. https://viblo.asia/p/tong-quan-ve-apache-spark-cho-he-thong-big-data-RQqKLxR6K7z
+4. https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html
+5. Learning Spark by Materi Zaharia, Patrick Wendell, Andy Konwinski, Holden Karau 
 
 
 
