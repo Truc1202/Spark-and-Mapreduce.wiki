@@ -126,7 +126,7 @@ Hàm Reduce : Tiếp nhận các (keyI, valueI) và trộn các cặp (keyI, val
 
 ## TÀI LIỆU THAM KHẢO
 
-1. https://helpex.vn/article/hadoop-so-voi-spark-so-sanh-truc-tiep-5c6b1c03ae03f628d053bf1a
+1. https://www.tutorialspoint.com/apache_spark/apache_spark_introduction.htm
 2. https://spark.apache.org
 3. https://viblo.asia/p/tong-quan-ve-apache-spark-cho-he-thong-big-data-RQqKLxR6K7z
 4. https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html
