@@ -1,4 +1,4 @@
-<div align="center"><h1> ĐIỂM KHÁC BIỆT GIỮA APACHE SPARK VÀ HADOOP MAPREDUCE </h1></div>
+<div align="center" > <h1> APACHE SPARK VÀ HADOOP MAPREDUCE </h1></div>
 
 ## 1. APACHE SPARK
 
@@ -108,7 +108,7 @@ Hàm Reduce : Tiếp nhận các (keyI, valueI) và trộn các cặp (keyI, val
 * Tổng hợp các kết quả trung gian thu được ( thực hiện hàm reduce)
 * Đưa ra kết quả cuối cùng.
 
-## Sự khác biệt giữa Apache Spark và Hadoop Mapreduce
+## 3. SỰ KHÁC BIỆT GIỮA APACHE SPARK VÀ HADOOP MAPREDUCE
 
 1. Apache Spark có khả năng nhanh hơn 100 lần so với Hadoop MapReduce.
 2. Apache Spark sử dụng RAM và không bị ràng buộc với mô hình hai giai đoạn của Hadoop.
@@ -116,7 +116,7 @@ Hàm Reduce : Tiếp nhận các (keyI, valueI) và trộn các cặp (keyI, val
 4. Hadoop hiệu quả hơn về chi phí khi xử lý các tập dữ liệu lớn.
 5. Apache Spark bây giờ phổ biến hơn Hadoop MapReduce.
 
-## 3. KẾT LUẬN
+## 4. KẾT LUẬN
 
 &nbsp;&nbsp;&nbsp;&nbsp; Spark có hiệu suất tuyệt vời và hiệu quả cao về chi phí, nhờ xử lý dữ liệu trong bộ nhớ. Nó tương thích với tất cả các nguồn dữ liệu và định dạng tệp của Hadoop, đồng thời có đường cong học tập nhanh hơn, với các API thân thiện có sẵn cho nhiều ngôn ngữ lập trình. Spark thậm chí còn bao gồm khả năng xử lý đồ thị và học máy.
 
