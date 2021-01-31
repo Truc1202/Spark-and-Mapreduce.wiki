@@ -16,20 +16,40 @@
 <p align="center"><img src="http://image.slidesharecdn.com/youtubespk-141216130447-conversion-gate02/95/apache-spark-rdd-101-3-638.jpg"/></p>
 <p align="center"> <em>Cấu trúc của RDD</em></p>
 
-<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.1.1 Vấn đề chia sẻ dữ liệu chậm trong Mapreduce</b>
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.1.2 Vấn đề chia sẻ dữ liệu chậm trong Mapreduce</b>
 
 <p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Spark Sử dụng RDD để đạt được các hoạt động MapReduce nhanh hơn và hiệu quả hơn. Bởi MapReduce sử dụng rộng rãi để xử lý và tạo các bộ dữ liệu lớn với một thuật toán phân tán, song song trên một cụm. Nó cho phép người dùng viết các phép tính song song, sử dụng một tập hợp các toán tử cấp cao, mà không phải lo lắng về việc phân phối công việc và khả năng chịu lỗi. Nhưng vẫn có trường hợp muốn sử dụng lại dữ liệu giữa các lần tính toán (Ví dụ: giữa hai công việc MapReduce) là phải ghi nó vào hệ thống lưu trữ ổn định bên ngoài (Ví dụ - HDFS) mặc dù Mapreduce có cung cấp nhiều nội dung trừu tượng để truy cập tài nguyên tính toán của một cụm. </p>
 
 <p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Cả hai ứng dụng Lặp lại và Tương tác đều yêu cầu chia sẻ dữ liệu nhanh hơn trên các công việc song song. Chia sẻ dữ liệu chậm trong MapReduce là do sao chép, tuần tự hóa và IO đĩa. Về hệ thống lưu trữ, hầu hết các ứng dụng Hadoop, chúng dành hơn 90% thời gian để thực hiện các thao tác đọc-ghi HDFS.</p>
 
-<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.1.2 Ứng dụng lặp lại và tương tác trên Mapreduce</b>
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.1.3 Ứng dụng lặp lại và tương tác trên Mapreduce</b>
 
 <p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Ứng dụng lặp lại sử dụng lại các kết quả trung gian qua nhiều lần tính toán trong nhiều giai đoạn. Hình minh họa sau giải thích cách hoạt động của Mapreduce hiện tại trong khi thực hiện các hoạt động lặp lại trên MapReduce. Điều này phát sinh chi phí đáng kể do sao chép dữ liệu, I / O đĩa và tuần tự hóa, khiến hệ thống chậm.</p>
 
 <p align="center"><img src="https://www.tutorialspoint.com/apache_spark/images/iterative_operations_on_mapreduce.jpg"/></p>
 <p align="center"> <em>Hoạt động lặp lại của Mapreduce</em></p>
 
-<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Người dùng chạy các truy vấn đặc biệt trên cùng một tập con dữ liệu. Mỗi truy vấn sẽ thực hiện I / O đĩa trên bộ nhớ ổn định, có thể chi phối thời gian thực thi ứng dụng. Hình minh họa sau giải thích cách hoạt động của khung hiện tại khi thực hiện các truy vấn tương tác trên MapReduce.</p>
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; Hoạt động tương tác trên Mapreduce diễn ra khi người dùng chạy các truy vấn đặc biệt trên cùng một tập con dữ liệu. Mỗi truy vấn sẽ thực hiện I / O đĩa trên bộ nhớ ổn định, có thể chi phối thời gian thực thi ứng dụng. 
+Hình minh họa sau giải thích cách hoạt động của khung hiện tại khi thực hiện các truy vấn tương tác trên MapReduce.</p>
+
+<p align="center"><img src="https://www.tutorialspoint.com/apache_spark/images/interactive_operations_on_mapreduce.jpg"/></p>
+<p align="center"> <em>Hoạt động tương tác trên Mapreduce</em></p>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.1.4 Chia sẻ dữ liệu bằng Spark RDD</b>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; Để giải quyết việc chia sẻ dữ liệu chậm trong MapReduce các nhà nghiên cứu đã phát triển một framework chuyên biệt có tên là Apache Spark. Mà cốt lõi là Resilient Distributed Datasets (RDD), nó hỗ trợ tính toán xử lý trong bộ nhớ. Điều này có nghĩa là, nó lưu trữ trạng thái bộ nhớ như một đối tượng trên các công việc và đối tượng có thể chia sẻ giữa các công việc đó. Chia sẻ dữ liệu trong bộ nhớ nhanh hơn mạng và Đĩa từ 10 đến 100 lần.</p>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; Hình minh họa dưới đây cho thấy các hoạt động lặp lại trên Spark RDD. Nó sẽ lưu trữ các kết quả trung gian trong một bộ nhớ phân tán thay vì Ổ lưu trữ ổn định (Disk) và làm cho hệ thống nhanh hơn. Có một lưu ý nho nhỏ: Nếu bộ nhớ Phân tán (RAM) không đủ để lưu trữ các kết quả trung gian (Trạng thái công việc), thì nó sẽ lưu các kết quả đó trên đĩa.</p>
+
+<p align="center"><img src="https://www.tutorialspoint.com/apache_spark/images/iterative_operations_on_spark_rdd.jpg"/></p>
+<p align="center"> <em>Hoạt động lặp lại trên Spark RDD</em></p>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; Hình minh họa này cho thấy các hoạt động tương tác trên Spark RDD. Nếu các truy vấn khác nhau được chạy lặp lại trên cùng một tập dữ liệu, thì dữ liệu cụ thể này có thể được lưu trong bộ nhớ để có thời gian thực thi tốt hơn.</p>
+
+<p align="center"><img src="https://www.tutorialspoint.com/apache_spark/images/interactive_operations_on_spark_rdd.jpg"/></p>
+<p align="center"> <em>Hoạt động tương tác trên Spark RDD</em></p>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; Theo mặc định, mỗi RDD đã chuyển đổi có thể được tính toán lại mỗi khi bạn chạy một hành động trên đó. Tuy nhiên, bạn cũng có thể duy trì một RDD trong bộ nhớ, trong trường hợp đó Spark sẽ giữ các phần tử xung quanh trên cụm để truy cập nhanh hơn nhiều, vào lần tiếp theo bạn truy vấn nó. Ngoài ra còn có hỗ trợ cho các RDD lâu dài trên đĩa hoặc được sao chép qua nhiều nút.</p>
 
  ### 1.2 Thành phần của Apache Spark
 
