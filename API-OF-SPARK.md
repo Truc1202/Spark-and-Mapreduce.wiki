@@ -51,127 +51,67 @@ Hình minh họa sau giải thích cách hoạt động của khung hiện tại
 
 <p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; Theo mặc định, mỗi RDD đã chuyển đổi có thể được tính toán lại mỗi khi bạn chạy một hành động trên đó. Tuy nhiên, bạn cũng có thể duy trì một RDD trong bộ nhớ, trong trường hợp đó Spark sẽ giữ các phần tử xung quanh trên cụm để truy cập nhanh hơn nhiều, vào lần tiếp theo bạn truy vấn nó. Ngoài ra còn có hỗ trợ cho các RDD lâu dài trên đĩa hoặc được sao chép qua nhiều nút.</p>
 
- ### 1.2 Thành phần của Apache Spark
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.1.5 Mặt hạn chế Spark RDD</b>
 
-<p align="center"><img src="https://www.google.com/url?sa=i&url=http%3A%2F%2Fwww.gabormelli.com%2FRKB%2FSpark_RDD_Data_Structure&psig=AOvVaw1dU_OItRd4T5NW-1jjF5_b&ust=1612140284259000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCNiGr974xO4CFQAAAAAdAAAAABAD"/></p>
-<p align="center"> <em>Thành phần của Apache Spark</em></p>
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; Bên cạnh những ưu thế đa năng xử lý trên cả dữ liệu có cấu trúc và không có cấu trúc, bộ sưu tập phân tán, bất biến, chịu lỗi thì RDD còn một số những hạn chế như: Không có công cụ tối ưu hóa tích hợp. Khi làm việc với dữ liệu có cấu trúc, RDD không tận dụng các trình tối ưu hóa tiên tiến của Spark (trình tối ưu hóa chất xúc tác và công cụ thực thi Vonfram). Các nhà phát triển cần tối ưu hóa từng RDD dựa trên các thuộc tính đặc tính của nó.</p>
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; Ngoài ra, không giống như DataFrames và Datasets, RDD không suy ra lược đồ của dữ liệu được nhập - người dùng được yêu cầu chỉ định rõ ràng.</p>
 
-<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Thành phần trung của Spark là Spark Core: cung cấp những chức năng cơ bản nhất của Spark như lập lịch cho các tác vụ, quản lý bộ nhớ, fault recovery, tương tác với các hệ thống lưu trữ…Đặc biệt, Spark Core cung cấp API để định nghĩa RDD (Resilient Distributed DataSet) là tập hợp của các item được phân tán trên các node của cluster và có thể được xử lý song song.<\p>
+ ### 1.2 DATAFRAME - KHUNG DỮ LIỆU ĐA NĂNG
 
-&nbsp;&nbsp;&nbsp;&nbsp;Spark có thể chạy trên nhiều loại Cluster Managers như Hadoop YARN, Apache Mesos hoặc trên chính cluster manager được cung cấp bởi Spark được gọi là Standalone Scheduler.
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.2.1 Định nghĩa</b>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Spark SQL cho phép truy vấn dữ liệu cấu trúc qua các câu lệnh SQL. Spark SQL có thể thao tác với nhiều nguồn dữ liệu như Hive tables, Parquet, và JSON.
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Trong Spark, DataFrame là một tập hợp dữ liệu phân tán được tổ chức thành các cột được đặt tên. Về mặt khái niệm, nó tương đương với một bảng trong cơ sở dữ liệu quan hệ hoặc một khung dữ liệu trong R / Python, nhưng với các tối ưu hóa phong phú hơn. DataFrames có thể được xây dựng từ nhiều nguồn như: tệp dữ liệu có cấu trúc, bảng trong Hive, cơ sở dữ liệu (SQL) hoặc RDD hiện có.<\p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Spark Streaming cung cấp API để dễ dàng xử lý dữ liệu stream,
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Ví dụ minh họa với Spark SQL: <\p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;MLlib Cung cấp rất nhiều thuật toán của học máy như: classification, regression, clustering, collaborative filtering…
+<p align="center"><img src="https://d1jnx9ba8s6j9r.cloudfront.net/blog/wp-content/uploads/2019/04/new-1-447x300.png"/></p>
+<p align="center"> <em>Dataframe in Spark SQL</em></p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;GraphX là thư viện để xử lý đồ thị.
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Tạo một DataFrame về nhân viên có Tên của nhân viên dưới dạng kiểu dữ liệu chuỗi, ID nhân viên là kiểu dữ liệu chuỗi, Số điện thoại của nhân viên dưới dạng kiểu dữ liệu số nguyên, Địa chỉ nhân viên dưới dạng chuỗi kiểu dữ liệu, Mức lương của nhân viên dưới dạng kiểu dữ liệu nổi. Dữ liệu của từng nhân viên được lưu theo từng hàng như hình trên.<\p>
 
-&nbsp;&nbsp;&nbsp;&nbsp;Trong các thư viện mà Spark cung cấp thì có 69% người dùng Spark SQL, 62% sử dụng DataFrames, Spark Streaming và MLlib + GraphX là 58%.
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.2.2 DataFrames được thiết kế để đa chức năng</b>
 
-### 1.3 Những tính năng nổi bật 
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>* Nhiều ngôn ngữ lập trình</b>
 
-* “Spark as a Service”: Giao diện REST để quản lí (submit, start, stop, xem trạng thái) spark job, spark context.
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Đặc tính tốt nhất của DataFrames trong Spark là hỗ trợ nhiều ngôn ngữ, giúp các lập trình viên từ các nền tảng lập trình khác nhau sử dụng dễ dàng hơn.
+DataFrames trong Spark hỗ trợ R - Ngôn ngữ lập trình, Python, Scala và Java.<\p>
 
-* Tăng tốc, giảm độ trễ thực thi job xuống mức chỉ tính bằng giây bằng cách tạo sẵn spark context cho các job dùng chung.
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>* Nhiều nguồn dữ liệu</b>
 
-* Stop job đang chạy bằng cách stop spark context.
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;DataFrames trong Spark có thể hỗ trợ nhiều nguồn dữ liệu khác nhau.<\p>
 
-* Bỏ bước upload gói jar lúc start job làm cho job được start nhanh hơn.
+<p align="center"><img src="https://d1jnx9ba8s6j9r.cloudfront.net/blog/wp-content/uploads/2019/04/new-3-768x393.png"/></p>
+<p align="center"> <em>Một số nguồn dữ liệu của DataFrame</em></p>
 
-* Cung cấp hai cơ chế chạy job đồng bộ và bất đồng bộ.
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>* Xử lý dữ liệu có cấu trúc và bán cấu trúc</b>
 
-* Cho phép cache RDD theo tên , tăng tính chia sẻ và sử dụng lại RDD giữa các job.
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Yêu cầu cốt lõi mà DataFrames được giới thiệu là xử lý Dữ liệu lớn một cách dễ dàng. DataFrames trong Spark sử dụng định dạng bảng để lưu trữ dữ liệu theo cách linh hoạt cùng với lược đồ cho dữ liệu mà nó đang xử lý. <\p>
 
-* Hỗ trợ viết spark job bằng cú pháp SQL.
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>* Slicing và Dicing dữ liệu</b>
 
-* Dễ dàng tích hợp với các công cụ báo cáo như: Business Intelligence, Analytics, Data Integration Tools.
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; API DataFrame hỗ trợ Slicing và Dicing dữ liệu. Nó có thể thực hiện các thao tác như chọn và lọc theo hàng và cột.
+Dữ liệu thống kê luôn có xu hướng bị Thiếu giá trị, Vi phạm phạm vi và giá trị không liên quan. Người dùng có thể quản lý dữ liệu bị thiếu một cách rõ ràng bằng cách sử dụng DataFrames.<\p>
 
-### 1.4 Quản lý bộ nhớ 
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.2.3 Các tính năng của DataFrame trong Spark</b>
 
-<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Về bộ nhớ, Spark giải quyết các vấn đề vấn đề xung quanh định nghĩa Resilient Distributed Datasets (RDDs). RDDs hỗ trợ hai kiểu thao tác thao tác: transformations và action. Thao tác chuyển đổi(tranformation) tạo ra dataset từ dữ liệu có sẵn. Thao tác actions trả về giá trị cho chương trình điều khiển (driver program) sau khi thực hiện tính toán trên dataset</div></br>
+<p align="center"><img src="https://d1jnx9ba8s6j9r.cloudfront.net/blog/wp-content/uploads/2019/04/Picture11.png</em></p>
 
-<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Spark thực hiện đưa các thao tác RDD chuyển đổi vào DAG (Directed Acyclic Graph) và bắt đầu thực hiện. Khi một action được gọi trên RDD, Spark sẽ tạo DAG và chuyển cho DAG scheduler. DAG scheduler chia các thao tác thành các nhóm (stage) khác nhau của các task. Mỗi Stage bao gồm các task dựa trên phân vùng của dữ liệu đầu vào có thể pipline với nhau và có thể thực hiện một cách độc lập trên một máy worker. DAG scheduler sắp xếp các thao tác phù hợp với quá trình thực hiện theo thời gian sao cho tối ưu nhất. Ví dụ: các thao tác map sẽ được đưa vào cùng một stage do không xảy ra shuffle dữ liệu giữa các stage. Kết quả cuối cùng của DAG scheduler là một tập các stage. Các Stages được chuyển cho Task Scheduler. Task Scheduler sẽ chạy các task thông qua cluster manager (Spark Standalone/Yarn/Mesos). Task scheduler không biết về sự phụ thuộc của các stages. Nó chỉ chịu trách nhiệm thực hiện sắp xếp các task một cách tối ưu nhất.</div> </br>
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;DataFrame trong spark có bản chất là Bất biến. Giống như Tập dữ liệu được phân phối có khả năng phục hồi, dữ liệu có trong DataFrame không thể bị thay đổi.</p>
 
-<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Mỗi Worker bao gồm một hoặc nhiều Excuter. Các excuter chịu trách nhiệm thực hiện các task trên các luồng riêng biệt. Việc chia nhỏ các task giúp đem lại hiệu năng cao hơn, giảm thiểu ảnh hưởng của dữ liệu không đối xứng (kích thước các file không đồng đều).
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Việc lười đánh giá là chìa khóa cho hiệu suất đáng chú ý do Spark mang lại. DataFrames trong Spark sẽ không hiển thị đầu ra trên màn hình trừ khi một thao tác hành động được kích hoạt.</p>
 
-&nbsp;&nbsp;&nbsp;&nbsp; Quá trình Spark xây dựng DAG: Có hai kiểu chuyển đổi có thể áp dụng trên các RDDs đó là chuyển đổi hẹp và chuyển đổi rộng:
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Kỹ thuật Bộ nhớ phân tán được sử dụng để xử lý dữ liệu làm cho chúng có khả năng chịu lỗi.</p>
 
-– Chuyển đổi hẹp: không yêu cầu xáo trộn dữ liệu vượt qua các phân vùng (partition). Ví dụ như các thao tác map, filter,..
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Giống như Tập dữ liệu phân tán có khả năng phục hồi, DataFrames trong Spark mở rộng thuộc tính của mô hình bộ nhớ phân tán.
+Cách duy nhất để thay đổi hoặc sửa đổi dữ liệu trong DataFrame sẽ là áp dụng Chuyển đổi.</p>
 
-– Chuyển đổi rộng yêu cầu dữ liệu phải xáo trộn. Ví dụ: reduceByKey, sortByKey, groupByKey,…
-
-&nbsp;&nbsp;&nbsp;&nbsp; Các thành phần chính trong quản lý bộ nhớ:
-
-&nbsp;&nbsp;&nbsp;&nbsp; Spark truy cập dữ liệu được lưu trữ ở các nguồn khác nhau như: HDFS, Local Disk, RAM. Cache Manager sử dụng Block Manager để quản lý dữ liệu. Cache Manager quản lý dữ liệu nào được Cache trên RAM, thông thường là dữ liệu được sử dụng thường xuyên nhất, nó cũng có thể được xác định thủ công bằng tay sử dụng phương thức persit hoặc cache. Nếu kích thước RAM không đủ chứa dữ liệu thì dữ liệu sẽ được lưu trữ sang Tachyon và cuối cùng là lưu trữ lên đĩa. Khi dữ liệu(RDD) không được lưu trữ trên RAM, khi có nhu cầu sử dụng đến, chúng sẽ được recompute lại. Nó sử dụng một khái niệm là “storage level” để quản lý cấp độ của lưu trữ của dữ liệu.
-
-### 1.5 Ngôn ngữ 
-
-&nbsp;&nbsp;&nbsp;&nbsp; Lập trình viên có thể viết các ứng dụng Spark bằng nhiều ngôn ngữ khác nhau. Thống kê từ 2014, 84% người dùng sử dụng Scala, trong khi Java và Python cùng là 38% (Người dùng có thể sử dụng nhiều hơn 1 ngôn ngữ trong các ứng dụng của mình). Đến nay, Spark đã hỗ trợ thêm ngôn ngữ R, rất nhanh chóng có tới 18% người dùng R, và Python cũng tăng lên 58%.
-
-## 2. HADOOP MAPREDUCE
-
-### 2.1 Giới thiệu chung
-
-&nbsp;&nbsp;&nbsp;&nbsp; MapReduce là mô hình được thiết kế độc quyền bởi Google, nó có khả năng lập trình xử lý các tập dữ liệu lớn song song và phân tán thuật toán trên 1 cụm máy tính.
-
-<p align="center"><img src="https://contanalytics.files.wordpress.com/2013/12/1.png"/></p>
-<p align="center"> <em>Mô hình Hadoop Mapreduce</em></p>
-
-&nbsp;&nbsp;&nbsp;&nbsp; Mapreduce gồm 2 pha : map và reduce.
-Hàm Map : Các xử lý một cặp (key, value) để sinh ra một cặp (keyI, valueI) - key và value trung gian. Dữ liệu này input vào hàm Reduce.
-Hàm Reduce : Tiếp nhận các (keyI, valueI) và trộn các cặp (keyI, valueI) trung gian , lấy ra các valueI có cùng keyI.
-
-&nbsp;&nbsp;&nbsp;&nbsp; Việc của lập trình viên là quan tâm tới 2 hàm Map và Reduce. Còn các vấn đề khác như : phân chia các dữ liệu đầu vào, lịch trình thực thi các machines, handling các machines failure, quản lý việc giao tiếp giữa các machines là việc của hệ thống run-time.
-=> Lập trình viên có thể không có kinh nghiệm về hệ thống song song và phân tán vẫn dễ dàng vận hành một hệ thống phân tán lớn.
-Áp dụng mô hình MapReduce chạy trên lượng lớn các machine cỡ hàng ngàn machine và data lên đến mức Terabytes.
-
-&nbsp;&nbsp;&nbsp;&nbsp; Các job sau dễ dàng sử dụng Mapreduce:
-
-* Thống kê số từ khóa xuất hiện trong các documents.
-* Thống kê số documents có chứa từ khóa.
-* Thống kê số câu match với pattern trong các documents.
-* Thống kê số URLs xuất hiện trong các web pages.
-* Thống kê số lượt truy cập các URLs.
-* Thống kê số từ khóa trên các hostnames.
-* Distributed Sort.
-
-### 2.2 Nguyên lý hoạt động
-
-&nbsp;&nbsp;&nbsp;&nbsp; Ý tưởng:
-* Chia vấn đề cần xử lý thành các phần nhỏ để xử lý.
-* Xử lý các phần nhỏ đó một cách song song và độc lập trên các máy tính phân tán.
-* Tổng hợp các kết quả thu được để dưa ra kết quả cuối cùng.
-
-&nbsp;&nbsp;&nbsp;&nbsp; Hoạt động của MapReduce có thể được tóm tắt như sau:
-* Đọc dữ liệu đầu vào
-* Xử lý dữ liệu đầu vào (thực hiện hàm map)
-* Sắp xếp và trộn các kết quả thu được từ các máy tính phân tán thích hợp nhất.
-* Tổng hợp các kết quả trung gian thu được ( thực hiện hàm reduce)
-* Đưa ra kết quả cuối cùng.
-
-## 3. SỰ KHÁC BIỆT GIỮA APACHE SPARK VÀ HADOOP MAPREDUCE
-
-1. Apache Spark có khả năng nhanh hơn 100 lần so với Hadoop MapReduce.
-2. Apache Spark sử dụng RAM và không bị ràng buộc với mô hình hai giai đoạn của Hadoop.
-3. Apache Spark hoạt động tốt cho các tập dữ liệu nhỏ hơn, tất cả có thể vừa với RAM của máy chủ.
-4. Hadoop hiệu quả hơn về chi phí khi xử lý các tập dữ liệu lớn.
-5. Apache Spark bây giờ phổ biến hơn Hadoop MapReduce.
-
-## 4. KẾT LUẬN
-
-&nbsp;&nbsp;&nbsp;&nbsp; Spark có hiệu suất tuyệt vời và hiệu quả cao về chi phí, nhờ xử lý dữ liệu trong bộ nhớ. Nó tương thích với tất cả các nguồn dữ liệu và định dạng tệp của Hadoop, đồng thời có đường cong học tập nhanh hơn, với các API thân thiện có sẵn cho nhiều ngôn ngữ lập trình. Spark thậm chí còn bao gồm khả năng xử lý đồ thị và học máy.
-
-&nbsp;&nbsp;&nbsp;&nbsp; Hadoop MapReduce là một nền tảng hoàn thiện hơn và nó được xây dựng nhằm mục đích xử lý hàng loạt. MapReduce có thể tiết kiệm chi phí hơn Spark vì dữ liệu cực lớn không vừa với bộ nhớ và việc tìm nhân viên có kinh nghiệm trong MapReduce có thể dễ dàng hơn. Hơn nữa, hệ sinh thái MapReduce hiện lớn hơn nhờ có nhiều dự án, công cụ và dịch vụ đám mây hỗ trợ.
-
-&nbsp;&nbsp;&nbsp;&nbsp; Apache Spark là công cụ khá hữu dụng với việc xử dữ liệu lớn, nhưng vẫn có những trường hợp để sử dụng Hadoop MapReduce. Cho dù là Apache Spark hay Hadoop Mapreduce, hai công cụ này đều không thể thiếu trong ngành xử lý dữ liệu lớn hiện nay.</div>
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; </div></br>
 
 ## TÀI LIỆU THAM KHẢO
 
-1. https://www.tutorialspoint.com/apache_spark/apache_spark_introduction.htm
-2. https://spark.apache.org
-3. https://viblo.asia/p/tong-quan-ve-apache-spark-cho-he-thong-big-data-RQqKLxR6K7z
+1. https://www.tutorialspoint.com/apache_spark/apache_spark_rdd.htm
+2. https://databricks.com/blog/2016/07/14/a-tale-of-three-apache-spark-apis-rdds-dataframes-and-datasets.html
+3. http://www.gabormelli.com/RKB/Spark_RDD_Data_Structure
 4. https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html
 5. Learning Spark by Materi Zaharia, Patrick Wendell, Andy Konwinski, Holden Karau 
 
