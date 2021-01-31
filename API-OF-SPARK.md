@@ -170,7 +170,7 @@ diễn ra thông qua Tungsten. Điều đó sử dụng tuần tự hóa dữ li
 | Thu gom rác | Có chi phí để thu thập rác do tạo và phá hủy các đối tượng riêng lẻ.| ránh chi phí thu thập rác trong việc xây dựng các đối tượng riêng lẻ cho mỗi hàng trong tập dữ liệu. | Cũng không cần trình thu gom rác phá hủy đối tượng vì quá trình tuần tự hóa
 diễn ra thông qua Tungsten. Điều đó sử dụng tuần tự hóa dữ liệu đống.|
 | Hỗ trợ ngôn ngữ lập trình | Các  API RDD có sẵn bằng các ngôn ngữ Java, Scala, Python và R. Do đó, tính năng này cung cấp sự linh hoạt cho các nhà phát triển.| Nó cũng có các API bằng các ngôn ngữ khác nhau như Java, Python, Scala và R. | Các  API tập dữ liệu hiện chỉ có sẵn trong Scala và Java. Phiên bản Spark 2.1.1 không hỗ trợ Python và R.|
-
+|Tổng hợp| RDD API chậm hơn để thực hiện các hoạt động nhóm và tổng hợp đơn giản.| API DataFrame rất dễ sử dụng. Nó nhanh hơn cho phân tích khám phá, tạo thống kê tổng hợp trên các tập dữ liệu lớn. | Trong Dataset, thực hiện thao tác tổng hợp trên nhiều tập dữ liệu nhanh hơn.|
 ## TÀI LIỆU THAM KHẢO
 
 1. https://www.tutorialspoint.com/apache_spark/apache_spark_rdd.htm
