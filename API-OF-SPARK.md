@@ -94,9 +94,9 @@ Dữ liệu thống kê luôn có xu hướng bị Thiếu giá trị, Vi phạm
 
 <p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.2.3 Các tính năng của DataFrame trong Spark</b>
 
-<p align="center"><img src="https://d1jnx9ba8s6j9r.cloudfront.net/blog/wp-content/uploads/2019/04/Picture11.png</em></p>
+<p align="center"><img src="https://d1jnx9ba8s6j9r.cloudfront.net/blog/wp-content/uploads/2019/04/Picture11.png"</em></p>
 
-<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;DataFrame trong spark có bản chất là Bất biến. Giống như Tập dữ liệu được phân phối có khả năng phục hồi, dữ liệu có trong DataFrame không thể bị thay đổi.</p>
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; DataFrame trong spark có bản chất là Bất biến. Giống như Tập dữ liệu được phân phối có khả năng phục hồi, dữ liệu có trong DataFrame không thể bị thay đổi.</p>
 
 <p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Việc lười đánh giá là chìa khóa cho hiệu suất đáng chú ý do Spark mang lại. DataFrames trong Spark sẽ không hiển thị đầu ra trên màn hình trừ khi một thao tác hành động được kích hoạt.</p>
 
@@ -105,7 +105,14 @@ Dữ liệu thống kê luôn có xu hướng bị Thiếu giá trị, Vi phạm
 <p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Giống như Tập dữ liệu phân tán có khả năng phục hồi, DataFrames trong Spark mở rộng thuộc tính của mô hình bộ nhớ phân tán.
 Cách duy nhất để thay đổi hoặc sửa đổi dữ liệu trong DataFrame sẽ là áp dụng Chuyển đổi.</p>
 
-<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; </div></br>
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.2.4 Nguồn cho Spark Data Frame</b>
+
+<p align="center"><img src="https://d1jnx9ba8s6j9r.cloudfront.net/blog/wp-content/uploads/2019/04/new-2-768x448.png"</em></p>
+
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Có rất nhiều cách để tạo DataFrame trong Spark như: </p>
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Dữ liệu có thể được tải vào thông qua  CSV, JSON, XML, SQL, RDBMS và nhiều hơn nữa.
+Nó cũng có thể được tạo bằng cách sử dụng RDD hiện có  và thông qua bất kỳ cơ sở dữ liệu nào khác, như  Hive , HBase , Cassandra  . Nó cũng có thể lấy dữ liệu từ HDFS hoặc hệ thống tệp cục bộ.</p>
+
 
 ## TÀI LIỆU THAM KHẢO
 
