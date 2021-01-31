@@ -67,6 +67,9 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; Lập trình viên có thể viết các ứng dụng Spark bằng nhiều ngôn ngữ khác nhau. Thống kê từ 2014, 84% người dùng sử dụng Scala, trong khi Java và Python cùng là 38% (Người dùng có thể sử dụng nhiều hơn 1 ngôn ngữ trong các ứng dụng của mình). Đến nay, Spark đã hỗ trợ thêm ngôn ngữ R, rất nhanh chóng có tới 18% người dùng R, và Python cũng tăng lên 58%.
 
+### 1.6 Các thuộc tính của Spark
+https://spark.apache.org/docs/latest/configuration.html
+
 ## 2. HADOOP MAPREDUCE
 
 ### 2.1 Giới thiệu chung
