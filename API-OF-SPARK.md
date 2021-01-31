@@ -5,17 +5,35 @@
 
 ### 1.1 RDD - CỐT LÕI CỦA APACHE SPARK
 
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.1.1 Giới thiệu chung</b>
+
 <p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; RDD ( Resilient Distributed Datasets) - tập dữ liệu phân tán có khả năng phục hồi là một cấu trúc dữ liệu cơ bản của Spark. Nó là một tập hợp các đối tượng được phân phối bất biến. Mỗi tập dữ liệu trong RDD được chia thành các phân vùng logic, có thể được tính toán trên các nút khác nhau của cụm. RDD có thể chứa các đối tượng Python, Java hoặc Scala bất kỳ, bao gồm các lớp do người dùng định nghĩa.</p>
 
 <p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Apache Về mặt hình thức, RDD là một tập hợp các bản ghi được phân vùng, chỉ đọc. RDD có thể được tạo thông qua các hoạt động xác định trên dữ liệu trên bộ lưu trữ ổn định hoặc các RDD khác. RDD là một tập hợp các phần tử chịu được lỗi có thể hoạt động song song.</p>
 
 <p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Apache Có hai cách để tạo RDD - song song một tập hợp hiện có trong chương trình trình điều khiển của bạn hoặc tham chiếu tập dữ liệu trong hệ thống lưu trữ bên ngoài, chẳng hạn như hệ thống tệp chia sẻ, HDFS, HBase hoặc bất kỳ nguồn dữ liệu nào cung cấp Định dạng đầu vào Hadoop.</p>
 
-<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Spark sử dụng khái niệm RDD để đạt được các hoạt động MapReduce nhanh hơn và hiệu quả hơn. Trước tiên, chúng ta hãy thảo luận về cách các hoạt động MapReduce diễn ra và tại sao chúng không hiệu quả như vậy.</p>
+<p align="center"><img src="http://image.slidesharecdn.com/youtubespk-141216130447-conversion-gate02/95/apache-spark-rdd-101-3-638.jpg"/></p>
+<p align="center"> <em>Cấu trúc của RDD</em></p>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.1.1 Vấn đề chia sẻ dữ liệu chậm trong Mapreduce</b>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Spark Sử dụng RDD để đạt được các hoạt động MapReduce nhanh hơn và hiệu quả hơn. Bởi MapReduce sử dụng rộng rãi để xử lý và tạo các bộ dữ liệu lớn với một thuật toán phân tán, song song trên một cụm. Nó cho phép người dùng viết các phép tính song song, sử dụng một tập hợp các toán tử cấp cao, mà không phải lo lắng về việc phân phối công việc và khả năng chịu lỗi. Nhưng vẫn có trường hợp muốn sử dụng lại dữ liệu giữa các lần tính toán (Ví dụ: giữa hai công việc MapReduce) là phải ghi nó vào hệ thống lưu trữ ổn định bên ngoài (Ví dụ - HDFS) mặc dù Mapreduce có cung cấp nhiều nội dung trừu tượng để truy cập tài nguyên tính toán của một cụm. </p>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Cả hai ứng dụng Lặp lại và Tương tác đều yêu cầu chia sẻ dữ liệu nhanh hơn trên các công việc song song. Chia sẻ dữ liệu chậm trong MapReduce là do sao chép, tuần tự hóa và IO đĩa. Về hệ thống lưu trữ, hầu hết các ứng dụng Hadoop, chúng dành hơn 90% thời gian để thực hiện các thao tác đọc-ghi HDFS.</p>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; <b>1.1.2 Ứng dụng lặp lại và tương tác trên Mapreduce</b>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Ứng dụng lặp lại sử dụng lại các kết quả trung gian qua nhiều lần tính toán trong nhiều giai đoạn. Hình minh họa sau giải thích cách hoạt động của Mapreduce hiện tại trong khi thực hiện các hoạt động lặp lại trên MapReduce. Điều này phát sinh chi phí đáng kể do sao chép dữ liệu, I / O đĩa và tuần tự hóa, khiến hệ thống chậm.</p>
+
+<p align="center"><img src="https://www.tutorialspoint.com/apache_spark/images/iterative_operations_on_mapreduce.jpg"/></p>
+<p align="center"> <em>Hoạt động lặp lại của Mapreduce</em></p>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Người dùng chạy các truy vấn đặc biệt trên cùng một tập con dữ liệu. Mỗi truy vấn sẽ thực hiện I / O đĩa trên bộ nhớ ổn định, có thể chi phối thời gian thực thi ứng dụng. Hình minh họa sau giải thích cách hoạt động của khung hiện tại khi thực hiện các truy vấn tương tác trên MapReduce.</p>
 
  ### 1.2 Thành phần của Apache Spark
 
-<p align="center"><img src="https://viblo.asia/uploads/c3ff2905-9c18-40cf-9319-c4ebcd2acdb2.jpg"/></p>
+<p align="center"><img src="https://www.google.com/url?sa=i&url=http%3A%2F%2Fwww.gabormelli.com%2FRKB%2FSpark_RDD_Data_Structure&psig=AOvVaw1dU_OItRd4T5NW-1jjF5_b&ust=1612140284259000&source=images&cd=vfe&ved=0CAIQjRxqFwoTCNiGr974xO4CFQAAAAAdAAAAABAD"/></p>
 <p align="center"> <em>Thành phần của Apache Spark</em></p>
 
 <p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Thành phần trung của Spark là Spark Core: cung cấp những chức năng cơ bản nhất của Spark như lập lịch cho các tác vụ, quản lý bộ nhớ, fault recovery, tương tác với các hệ thống lưu trữ…Đặc biệt, Spark Core cung cấp API để định nghĩa RDD (Resilient Distributed DataSet) là tập hợp của các item được phân tán trên các node của cluster và có thể được xử lý song song.<\p>
