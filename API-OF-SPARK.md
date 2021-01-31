@@ -167,6 +167,7 @@ Nó cũng có thể được tạo bằng cách sử dụng RDD hiện có  và 
 | Hiệu quả sử dụng bộ nhớ| Hiệu quả bị giảm khi tuần tự hóa được thực hiện riêng lẻ trên một đối tượng java và scala, điều này mất rất nhiều thời gian.| Sử dụng bộ nhớ heap off để tuần tự hóa làm giảm chi phí. Nó tạo mã byte động để có thể thực hiện nhiều thao tác trên dữ liệu được tuần tự hóa đó. Không cần deserialization cho các hoạt động nhỏ.  | Cho phép thực hiện một hoạt động trên dữ liệu được tuần tự hóa và cải thiện việc sử dụng bộ nhớ. Vì vậy, nó cho phép truy cập theo yêu cầu vào thuộc tính riêng lẻ mà không cần giải mã hóa toàn bộ đối tượng. |
 | Hỗ trợ ngôn ngữ lập trình | Các  API RDD có sẵn bằng các ngôn ngữ Java, Scala, Python và R. Do đó, tính năng này cung cấp sự linh hoạt cho các nhà phát triển.| Nó cũng có các API bằng các ngôn ngữ khác nhau như Java, Python, Scala và R. | Các  API tập dữ liệu hiện chỉ có sẵn trong Scala và Java. Phiên bản Spark 2.1.1 không hỗ trợ Python và R.|
 |Tổng hợp| RDD API chậm hơn để thực hiện các hoạt động nhóm và tổng hợp đơn giản.| API DataFrame rất dễ sử dụng. Nó nhanh hơn cho phân tích khám phá, tạo thống kê tổng hợp trên các tập dữ liệu lớn. | Trong Dataset, thực hiện thao tác tổng hợp trên nhiều tập dữ liệu nhanh hơn.|
+
 ## TÀI LIỆU THAM KHẢO
 
 1. https://www.tutorialspoint.com/apache_spark/apache_spark_rdd.htm
