@@ -1,12 +1,17 @@
 <div align="center" > <h1> BỘ BA API CỦA APACHE SPARK: DataFrame, DataSet, RDD </h1></div>
 
 ## 1. TỔNG QUÁT
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; Khi làm việc Apache Spark, chúng ta thường gặp bộ ba API: DataFrame, DataSet và RDD. Đây là một trong những điểm hấp dẫn của Apache Spark đối với các nhà phát triển với các API dễ sử dụng, để hoạt động trên các tập dữ liệu lớn, trên các ngôn ngữ: Scala, Java, Python và R. Vì sao lại có sự xuất hiện của bộ ba API này? Tại sao, khi nào nên sử dụng từng bộ? Và cách sử dụng chúng như thế nào, chúng ta sẽ tìm hiểu trong bài viết sau đây?
 
-### 1.1 Giới thiệu chung
+### 1.1 RDD - CỐT LÕI CỦA APACHE SPARK
 
-<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; Apache Spark là một framework mã nguồn mở phân tích thống nhất để xử lỹ dữ liệu với quy mô lớn. Spark khởi nguồn vào năm 2009 bởi AMPLab tại đại học California. Sau này, Spark đã được trao cho Apache Software Foundation vào năm 2013 và được phát triển cho đến nay.</p>
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; RDD ( Resilient Distributed Datasets) - tập dữ liệu phân tán có khả năng phục hồi là một cấu trúc dữ liệu cơ bản của Spark. Nó là một tập hợp các đối tượng được phân phối bất biến. Mỗi tập dữ liệu trong RDD được chia thành các phân vùng logic, có thể được tính toán trên các nút khác nhau của cụm. RDD có thể chứa các đối tượng Python, Java hoặc Scala bất kỳ, bao gồm các lớp do người dùng định nghĩa.</p>
 
-<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Apache Spark cho phép xây dựng các mô hình dự đoán nhanh chóng với việc tính toán được thực hiện trên một nhóm các máy tính, nó có thể tính toán cùng lúc trên toàn bộ tập dữ liệu mà không cần phải trích xuất mẫu tính toán thử nghiệm. Tốc độ xử lý của Spark có được do việc tính toán được thực hiện cùng lúc trên nhiều máy khác nhau. Đồng thời việc tính toán được thực hiện ở bộ nhớ trong (in-memories) hay thực hiện hoàn toàn trên RAM.</p>
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Apache Về mặt hình thức, RDD là một tập hợp các bản ghi được phân vùng, chỉ đọc. RDD có thể được tạo thông qua các hoạt động xác định trên dữ liệu trên bộ lưu trữ ổn định hoặc các RDD khác. RDD là một tập hợp các phần tử chịu được lỗi có thể hoạt động song song.</p>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Apache Có hai cách để tạo RDD - song song một tập hợp hiện có trong chương trình trình điều khiển của bạn hoặc tham chiếu tập dữ liệu trong hệ thống lưu trữ bên ngoài, chẳng hạn như hệ thống tệp chia sẻ, HDFS, HBase hoặc bất kỳ nguồn dữ liệu nào cung cấp Định dạng đầu vào Hadoop.</p>
+
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Spark sử dụng khái niệm RDD để đạt được các hoạt động MapReduce nhanh hơn và hiệu quả hơn. Trước tiên, chúng ta hãy thảo luận về cách các hoạt động MapReduce diễn ra và tại sao chúng không hiệu quả như vậy.</p>
 
  ### 1.2 Thành phần của Apache Spark
 
