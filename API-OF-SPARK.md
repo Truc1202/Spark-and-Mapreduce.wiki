@@ -153,17 +153,7 @@ Nó cũng có thể được tạo bằng cách sử dụng RDD hiện có  và 
 
 <p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Nó cung cấp một giao diện duy nhất cho Java và Scala . Sự hợp nhất này đảm bảo chúng ta có thể sử dụng giao diện Scala, ví dụ mã từ cả hai ngôn ngữ. Nó cũng làm giảm gánh nặng của các thư viện. Vì các thư viện không còn phải xử lý hai loại đầu vào khác nhau.</p>
 
-
-
-
-
-
-
-
- 
-
-
-
+# 2. Apache Spark RDD so với DataFrame và DataSet APACHE SPARK RDD SO 
 ## TÀI LIỆU THAM KHẢO
 
 1. https://www.tutorialspoint.com/apache_spark/apache_spark_rdd.htm
