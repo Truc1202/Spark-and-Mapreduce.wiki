@@ -155,13 +155,17 @@ Nó cũng có thể được tạo bằng cách sử dụng RDD hiện có  và 
 
 # 2. APACHE SPARK RDD SO VỚI DATAFRAME VÀ DATASET
 
-
+| ĐỐI TƯỢNG SO SÁNH | RDD  | DATAFRAME| DATASET |
+|--------------|-------|------|-------|
+| Phiên bản phát hành | 1.0 | 1.3 | 1.6| 
+| Mô tả dữ liệu | tập hợp phân tán các phần tử dữ liệu trải rộng trên nhiều máy trong cụm. RDD là một tập hợp các đối tượng Java hoặc Scala đại diện cho dữ liệu. | tập hợp dữ liệu phân tán được tổ chức thành các cột được đặt tên. Về mặt khái niệm, nó giống như một bảng trong cơ sở dữ liệu quan hệ.| phần mở rộng của API DataFrame cung cấp chức năng - giao diện lập trình hướng đối tượng, an toàn kiểu của API RDD và các lợi ích về hiệu suất của trình tối ưu hóa truy vấn Catalyst và cơ chế lưu trữ đống của API DataFrame. |
+| Hàng 4 | 4 x 1 | 4 x 2 | 4 x 3 | 
 ## TÀI LIỆU THAM KHẢO
 
 1. https://www.tutorialspoint.com/apache_spark/apache_spark_rdd.htm
 2. https://www.edureka.co/blog/dataframes-in-spark
 3. http://www.gabormelli.com/RKB/Spark_RDD_Data_Structure
-4. https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html
+4. https://data-flair.training/blogs/apache-spark-rdd-vs-dataframe-vs-dataset/
 5. Learning Spark by Materi Zaharia, Patrick Wendell, Andy Konwinski, Holden Karau 
 
 
