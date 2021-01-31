@@ -161,6 +161,10 @@ Nó cũng có thể được tạo bằng cách sử dụng RDD hiện có  và 
 | Mô tả dữ liệu | Tập hợp phân tán các phần tử dữ liệu trải rộng trên nhiều máy trong cụm. RDD là một tập hợp các đối tượng Java hoặc Scala đại diện cho dữ liệu. | Tập hợp dữ liệu phân tán được tổ chức thành các cột được đặt tên. Về mặt khái niệm, nó giống như một bảng trong cơ sở dữ liệu quan hệ.| Phần mở rộng của API DataFrame cung cấp chức năng - giao diện lập trình hướng đối tượng, an toàn kiểu của API RDD và các lợi ích về hiệu suất của trình tối ưu hóa truy vấn Catalyst và cơ chế lưu trữ đống của API DataFrame. |
 | Hàng 4 | 4 x 1 | 4 x 2 | 4 x 3 | 
 | Hàng 4 | 4 x 1 | 4 x 2 | 4 x 3 |
+| Hàng 4 | 4 x 1 | 4 x 2 | 4 x 3 |
+| Hàng 4 | 4 x 1 | 4 x 2 | 4 x 3 |
+| Hàng 4 | 4 x 1 | 4 x 2 | 4 x 3 |
+| Hàng 4 | 4 x 1 | 4 x 2 | 4 x 3 |
 
 ## TÀI LIỆU THAM KHẢO
 
