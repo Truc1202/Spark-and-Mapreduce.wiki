@@ -113,11 +113,61 @@ Cách duy nhất để thay đổi hoặc sửa đổi dữ liệu trong DataFra
 <p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Dữ liệu có thể được tải vào thông qua  CSV, JSON, XML, SQL, RDBMS và nhiều hơn nữa.
 Nó cũng có thể được tạo bằng cách sử dụng RDD hiện có  và thông qua bất kỳ cơ sở dữ liệu nào khác, như  Hive , HBase , Cassandra  . Nó cũng có thể lấy dữ liệu từ HDFS hoặc hệ thống tệp cục bộ.</p>
 
+### 1.3 DATASET 
+
+<p align="center"><img src="https://d2h0cx97tjks2p.cloudfront.net/blogs/wp-content/uploads/sites/2/2017/05/Spark-Dataset-01.jpg"</em></p>
+
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>1.3.1 Khái niệm</b>
+
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Tập dữ liệu trong Apache Spark là một phần mở rộng của API DataFrame, cung cấp giao diện lập trình hướng đối tượng, an toàn về kiểu. Dataset tận dụng lợi thế của trình tối ưu hóa Catalyst của Spark bằng cách hiển thị các biểu thức và trường dữ liệu cho công cụ lập kế hoạch truy vấn.</p>
+
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Để khắc phục những hạn chế của RDD và Dataframe, Dataset ra đời. Trong DataFrame, không có điều khoản nào về an toàn kiểu thời gian biên dịch. Dữ liệu không thể bị thay đổi nếu không biết cấu trúc của nó. Trong RDD không có tối ưu hóa tự động. Vì vậy, để tối ưu hóa, chúng ta sẽ cần đến Dataset</p>
+
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>1.3.2 Các tính năng của Dataset</b>
+
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>* Truy vấn được tối ưu hóa</b>
+
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Tập dữ liệu trong Spark cung cấp truy vấn được Tối ưu hóa bằng cách sử dụng Trình tối ưu hóa truy vấn Catalyst và Tungsten. Catalyst Query Optimizer là một khung thực thi không khả thi. Nó biểu diễn và thao tác một biểu đồ luồng dữ liệu. Đồ thị luồng dữ liệu là một cây gồm các biểu thức và toán tử quan hệ. Bằng cách tối ưu hóa công việc Spark, Tungsten cải thiện việc thực thi. Tungsten nhấn mạnh kiến ​​trúc phần cứng của nền tảng Apache Spark chạy trên đó.</p>
+
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>* Phân tích tại thời điểm biên dịch</b>
+
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Sử dụng Dataset, chúng ta có thể kiểm tra cú pháp và phân tích tại thời điểm biên dịch. Không thể sử dụng Dataframe, RDDs hoặc các truy vấn SQL thông thường.</p>
+
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>* Lưu trữ liên tục</b>
+
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Bộ dữ liệu Spark đều có thể tuần tự hóa và có thể truy vấn. Do đó, chúng tôi có thể lưu nó vào bộ nhớ liên tục.</p>
+
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>* Chuyển đổi liên tục/b>
+
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Chúng ta cũng có thể chuyển đổi tập dữ liệu Type-safe thành DataFrame “chưa được định kiểu”. Để thực hiện tác vụ này Datasetholder cung cấp ba phương pháp để chuyển đổi từ kiểu Seq [T] hoặc RDD [T] sang Dataset [T] để chuyển đổi.</p>
+
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>* Tính toán nhanh hơn</b>
+
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Việc triển khai Dataset nhanh hơn nhiều so với việc triển khai RDD. Do đó làm tăng hiệu suất của hệ thống. Để có hiệu suất tương tự khi sử dụng RDD, người dùng sẽ xem xét thủ công cách thể hiện tính toán song song một cách tối ưu.</p>
+
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>* Tiêu thụ bộ nhớ ít hơn</b>
+
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp;Trong khi bộ nhớ đệm, nó tạo ra một bố cục tối ưu hơn. Spark biết cấu trúc của dữ liệu trong tập dữ liệu.</p>
+
+<div align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; <b>* API đơn cho Java và Scala</b>
+
+<p align = "justify">&nbsp;&nbsp;&nbsp;&nbsp; Nó cung cấp một giao diện duy nhất cho Java và Scala . Sự hợp nhất này đảm bảo chúng ta có thể sử dụng giao diện Scala, ví dụ mã từ cả hai ngôn ngữ. Nó cũng làm giảm gánh nặng của các thư viện. Vì các thư viện không còn phải xử lý hai loại đầu vào khác nhau.</p>
+
+
+
+
+
+
+
+
+ 
+
+
 
 ## TÀI LIỆU THAM KHẢO
 
 1. https://www.tutorialspoint.com/apache_spark/apache_spark_rdd.htm
-2. https://databricks.com/blog/2016/07/14/a-tale-of-three-apache-spark-apis-rdds-dataframes-and-datasets.html
+2. https://www.edureka.co/blog/dataframes-in-spark
 3. http://www.gabormelli.com/RKB/Spark_RDD_Data_Structure
 4. https://hadoop.apache.org/docs/r1.2.1/mapred_tutorial.html
 5. Learning Spark by Materi Zaharia, Patrick Wendell, Andy Konwinski, Holden Karau 
