@@ -30,11 +30,11 @@ Các thuật toán phân loại có liên quan đến đầu ra phân loại, ch
 
 ### 4. THƯ VIỆN MLLIB TRONG PYSPARK
 ## 4.1 Khái niệm
-<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;  Spark MLlib là một mô-đun nằm trên Spark Core cung cấp các nguyên bản về máy học dưới dạng API. Học máy thường xử lý một lượng lớn dữ liệu để đào tạo mô hình.
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;  Spark MLlib là một mô-đun nằm trên Spark Core cung cấp các nguyên bản về máy học dưới dạng API. Học máy thường xử lý một lượng lớn dữ liệu để đào tạo mô hình.<\p>
 
-     Khung máy tính cơ sở từ Spark là một lợi ích to lớn. Trên hết, MLlib cung cấp hầu hết các thuật toán thống kê và học máy phổ biến. Điều này giúp đơn giản hóa đáng kể nhiệm vụ làm việc trên một dự án máy học quy mô lớn.
+  <p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp; Khung máy tính cơ sở từ Spark là một lợi ích to lớn. Trên hết, MLlib cung cấp hầu hết các thuật toán thống kê và học máy phổ biến. Điều này giúp đơn giản hóa đáng kể nhiệm vụ làm việc trên một dự án máy học quy mô lớn.<\p>
 
-     Spark MLlib được sử dụng để thực hiện học máy trong Apache Spark. MLlib bao gồm các thuật toán và tiện ích phổ biến. MLlib trong Spark là một thư viện mở rộng của học máy để thảo luận về các thuật toán chất lượng cao và tốc độ cao.<\p>
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;Spark MLlib được sử dụng để thực hiện học máy trong Apache Spark. MLlib bao gồm các thuật toán và tiện ích phổ biến. MLlib trong Spark là một thư viện mở rộng của học máy để thảo luận về các thuật toán chất lượng cao và tốc độ cao.<\p>
 
 ##4.2 Một số công cụ sử dụng Spark.Mllib
 <p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;  Spark.Mllib là API học máy chính cho Spark. Thư viện Spark.Mllib cung cấp một API cấp cao hơn được xây dựng trên DataFrames để xây dựng các pipeline cho machine learning. Một số công cụ như:
