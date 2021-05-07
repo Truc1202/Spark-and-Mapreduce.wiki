@@ -28,6 +28,32 @@ Các thuật toán phân loại có liên quan đến đầu ra phân loại, ch
 <p align="center"><img src="https://user-images.githubusercontent.com/77878466/116784048-37b34080-aabc-11eb-993a-b01a64332b65.png"/></p>
 <p align="center"> <em>Quy trình của Machine Learning</em></p> 
 
+### 4. THƯ VIỆN MLLIB TRONG PYSPARK
+## 4.1 Khái niệm
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;  Spark MLlib là một mô-đun nằm trên Spark Core cung cấp các nguyên bản về máy học dưới dạng API. Học máy thường xử lý một lượng lớn dữ liệu để đào tạo mô hình.
+
+     Khung máy tính cơ sở từ Spark là một lợi ích to lớn. Trên hết, MLlib cung cấp hầu hết các thuật toán thống kê và học máy phổ biến. Điều này giúp đơn giản hóa đáng kể nhiệm vụ làm việc trên một dự án máy học quy mô lớn.
+
+     Spark MLlib được sử dụng để thực hiện học máy trong Apache Spark. MLlib bao gồm các thuật toán và tiện ích phổ biến. MLlib trong Spark là một thư viện mở rộng của học máy để thảo luận về các thuật toán chất lượng cao và tốc độ cao.<\p>
+
+##4.2 Một số công cụ sử dụng Spark.Mllib
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;  Spark.Mllib là API học máy chính cho Spark. Thư viện Spark.Mllib cung cấp một API cấp cao hơn được xây dựng trên DataFrames để xây dựng các pipeline cho machine learning. Một số công cụ như:
+
+Thuật toán ML <br>
+Featurization <br>
+Pipelines <br>
+Persistence <br>
+Utilities<\p>
+
+##4.3 Thuật toán Machine Learning
+<p align="justify"> &nbsp;&nbsp;&nbsp;&nbsp;  Các thuật toán ML chính là cốt lõi của MLlib. Chúng bao gồm các thuật toán học tập phổ biến như phân loại, hồi quy, phân cụm và lọc cộng tác. MLlib chuẩn hóa các API để giúp kết hợp nhiều thuật toán vào một đường dẫn hoặc quy trình làm việc dễ dàng hơn. Các khái niệm chính là API đường ống, trong đó khái niệm đường ống được lấy cảm hứng từ dự án scikit-learning. <br>
+
+* Transformer: là một thuật toán biển đổi một Dataframe thành một Dataframe khác. Về mặt lý thuyết nó thực hiện một phương thức transform() dùng để chuyển đỏi một Dataframe thành một Dataframe khác bằng cách thêm một hoặc nhiều cột.<br>
+* Estimator: là một thuật toán phù hợp trên Dataframe để tạo Transformer. Về mặt kỹ thuật, Estimator triển khai phương thức fit() và chấp nhận DataFrame tạo ra một mô hình là một transformer.<\p>
+##4.4 Các phương thức thư viện mllib cung cấp
+<p align="center"><img src="https://user-images.githubusercontent.com/77878466/116785066-cd050380-aac1-11eb-82eb-84910acdf77b.png"/></p>
+
+
 ## TÀI LIỆU THAM KHẢO
 
 1. https://www.coursera.org/learn/machine-learning
